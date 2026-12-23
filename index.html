@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>My Nature Adventure | Mount Makiling</title>
-<meta name="description" content="Discover the beauty, trails, forests and natural wonders of Mount Makiling, Philippines.">
+<meta name="description" content="Explore the colorful nature, hiking trails and beauty of Mount Makiling, Philippines.">
 
 <style>
 * {
@@ -16,111 +17,176 @@
 }
 
 :root {
-  --green: #183b2b;
-  --light-green: #dce9dc;
-  --gold: #d4a95c;
-  --cream: #f7f6ef;
+  --green: #16834a;
+  --dark: #174c32;
+  --yellow: #ffdf54;
+  --orange: #ff8735;
+  --cream: #fffbea;
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Trebuchet MS", Arial, sans-serif;
   background: var(--cream);
-  color: #24372b;
+  color: var(--dark);
+  overflow-x: hidden;
 }
 
+/* NAVIGATION */
 nav {
   position: absolute;
   top: 0;
   width: 100%;
-  padding: 25px 7%;
+  padding: 20px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 10;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
   color: white;
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  font-size: 21px;
+  font-weight: 900;
+  text-shadow: 2px 3px 5px #174c32;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 25px;
+  margin: 6px;
   font-size: 13px;
   font-weight: bold;
+  text-shadow: 1px 2px 3px #174c32;
 }
 
+nav a:hover {
+  color: var(--yellow);
+}
+
+/* HERO */
 .hero {
-  min-height: 680px;
-  height: 100vh;
+  min-height: 720px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 150px 8% 100px;
+  color: white;
+  overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(8,30,19,.72), rgba(8,30,19,.12)),
+    linear-gradient(90deg, rgba(8,70,43,.75), rgba(8,70,43,.12)),
     url("https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/hero/makiling-cover.jpg"),
     url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800");
   background-size: cover;
   background-position: center;
-  display: flex;
-  align-items: center;
-  padding: 10%;
-  color: white;
+}
+
+.hero::after {
+  content: "🌿 🌺 🍃";
+  position: absolute;
+  bottom: 15px;
+  right: 5%;
+  font-size: 35px;
+  animation: float 4s infinite ease-in-out;
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 750px;
+  position: relative;
+  z-index: 2;
+  animation: appear 1.2s ease;
 }
 
 .tag {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: bold;
+  display: inline-block;
+  background: var(--yellow);
+  color: #28532d;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 900;
 }
 
 .hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(48px, 8vw, 90px);
+  font-size: clamp(48px, 8vw, 85px);
   line-height: 1.05;
   margin: 25px 0;
+  color: #fff;
+  text-shadow: 4px 5px 0 #17643c;
 }
 
 .hero p {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.8;
   max-width: 550px;
-  color: #e5eee7;
 }
 
 .btn {
   display: inline-block;
-  background: var(--gold);
-  color: #1c3024;
+  background: var(--orange);
+  color: white;
   text-decoration: none;
-  padding: 17px 28px;
-  margin-top: 30px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  border-radius: 3px;
+  padding: 17px 30px;
+  margin-top: 28px;
+  font-weight: 900;
+  border-radius: 40px;
+  border: 4px solid white;
+  box-shadow: 0 6px 0 #bd5420;
+  transition: .3s;
 }
 
+.btn:hover {
+  transform: translateY(-6px);
+  background: #ffb13d;
+}
+
+/* CARTOON DECORATIONS */
+.mascots {
+  position: absolute;
+  right: 7%;
+  bottom: 75px;
+  font-size: clamp(65px, 9vw, 115px);
+  animation: bounce 3s infinite ease-in-out;
+  z-index: 2;
+  filter: drop-shadow(3px 5px 3px #174c32);
+  pointer-events: none;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* GENERAL SECTIONS */
 section {
-  padding: 100px 8%;
+  padding: 90px 8%;
 }
 
 .section-label {
-  color: #a17a36;
-  letter-spacing: 4px;
-  font-size: 11px;
-  font-weight: bold;
+  color: #e58a22;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 900;
 }
 
 h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(35px, 5vw, 55px);
+  font-size: clamp(34px, 5vw, 55px);
   margin: 18px 0;
   color: var(--green);
 }
@@ -128,21 +194,24 @@ h2 {
 .intro {
   max-width: 700px;
   line-height: 1.9;
-  color: #69766c;
+  color: #607763;
 }
 
+/* ABOUT */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 55px;
+  gap: 45px;
   align-items: center;
 }
 
 .about-photo {
   width: 100%;
-  height: 470px;
+  height: 420px;
   object-fit: cover;
-  border-radius: 4px;
+  border: 8px solid white;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px #a7c9a2;
 }
 
 .features {
@@ -153,65 +222,141 @@ h2 {
 }
 
 .feature {
-  background: white;
-  padding: 25px;
-  border-bottom: 3px solid var(--gold);
+  background: #fff;
+  padding: 30px;
+  border-radius: 25px;
+  border-bottom: 7px solid var(--yellow);
+  box-shadow: 0 7px 18px #d6e5cb;
+  transition: .3s;
+}
+
+.feature:hover {
+  transform: translateY(-10px);
 }
 
 .feature h3 {
-  color: var(--green);
   margin-bottom: 12px;
+  color: var(--green);
+  font-size: 21px;
 }
 
 .feature p {
-  color: #748075;
+  color: #718372;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
+/* GALLERY */
 .gallery-section {
-  background: #e9eee7;
+  background: #e4f5dc;
 }
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 22px;
   margin-top: 40px;
 }
 
 .gallery img {
   width: 100%;
-  height: 280px;
+  height: 270px;
   object-fit: cover;
-  border-radius: 4px;
-  transition: transform .4s;
-}
-.gallery img {
-  <img
-  src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/758350555_10244213043280403_3399052392267181715_n.jpg"
-  alt="Hiking adventure in Mount Makiling"
-  loading="lazy">
-.gallery img:hover {
-  transform: scale(1.025);
-}
-/* Interactive Photo Viewer */
-.gallery img {
+  border: 7px solid white;
+  border-radius: 25px;
+  box-shadow: 0 7px 15px #b5d1aa;
   cursor: pointer;
+  transition: .4s;
 }
-<img
-  src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/758350555_10244213043280403_3399052392267181715_n.jpg"
-  alt="Hiking adventure in Mount Makiling"
-  loading="lazy">
+
+.gallery img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* TRAILS */
+.trails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.trail-card {
+  background: white;
+  overflow: hidden;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px #d7e5d0;
+  transition: .3s;
+}
+
+.trail-card:hover {
+  transform: translateY(-10px);
+}
+
+.trail-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.trail-card div {
+  padding: 25px;
+}
+
+.trail-card h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.trail-card p {
+  font-size: 14px;
+  color: #738076;
+  line-height: 1.8;
+}
+
+/* QUOTE */
+.quote {
+  background: linear-gradient(135deg, #17844b, #64b94e);
+  text-align: center;
+  color: white;
+  padding: 100px 10%;
+}
+
+.quote h2 {
+  color: white;
+  max-width: 850px;
+  margin: 25px auto;
+}
+
+.quote p {
+  color: #e8ffe3;
+}
+
+/* FOOTER */
+footer {
+  background: #17452d;
+  color: white;
+  padding: 45px 8%;
+  text-align: center;
+  line-height: 2;
+}
+
+footer p {
+  color: #cce4c8;
+  font-size: 13px;
+}
+
+/* LIGHTBOX */
 .lightbox {
   display: none;
   position: fixed;
   z-index: 9999;
   inset: 0;
-  background: rgba(5, 20, 12, 0.95);
+  background: rgba(5, 30, 15, .95);
   align-items: center;
   justify-content: center;
-  padding: 30px;
+  padding: 25px;
 }
 
 .lightbox.active {
@@ -222,102 +367,41 @@ h2 {
   max-width: 90%;
   max-height: 85vh;
   object-fit: contain;
-  border-radius: 8px;
-  animation: zoomIn 0.3s ease;
+  border: 6px solid white;
+  border-radius: 20px;
+  animation: appear .3s ease;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 25px;
-  right: 35px;
+  top: 20px;
+  right: 30px;
   color: white;
-  font-size: 40px;
+  font-size: 45px;
   cursor: pointer;
 }
 
-@keyframes zoomIn {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.trails {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 40px;
-}
-
-.trail-card {
-  background: white;
-  overflow: hidden;
-  border-radius: 5px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.05);
-}
-
-.trail-card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-}
-
-.trail-card div {
-  padding: 24px;
-}
-
-.trail-card h3 {
-  color: var(--green);
-  margin-bottom: 12px;
-}
-
-.trail-card p {
-  font-size: 14px;
-  color: #738076;
-  line-height: 1.7;
-}
-
-.quote {
-  background: var(--green);
-  text-align: center;
-  color: white;
-  padding: 100px 10%;
-}
-
-.quote h2 {
-  color: white;
-  max-width: 850px;
-  margin: 20px auto;
-}
-
-.quote p {
-  color: #d1dfd3;
-}
-
-footer {
-  background: #10291e;
-  color: white;
-  padding: 40px 8%;
-  text-align: center;
-  line-height: 2;
-}
-
-footer p {
-  color: #bdcbbf;
-  font-size: 13px;
-}
-
+/* MOBILE */
 @media(max-width: 800px) {
   nav {
-    padding: 20px 5%;
+    justify-content: center;
+    text-align: center;
   }
 
   nav a {
-    margin-left: 10px;
-    font-size: 10px;
+    font-size: 11px;
+    margin: 5px;
+  }
+
+  .hero {
+    min-height: 750px;
+    padding: 160px 7% 230px;
+  }
+
+  .mascots {
+    right: 8%;
+    bottom: 30px;
+    font-size: 85px;
   }
 
   .about-grid,
@@ -328,20 +412,17 @@ footer p {
   }
 
   section {
-    padding: 70px 6%;
-  }
-
-  .hero {
-    min-height: 650px;
+    padding: 65px 6%;
   }
 }
+
 </style>
 </head>
 
 <body>
 
 <nav>
-  <div class="logo">MY NATURE ADVENTURE</div>
+  <div class="logo">🌿 MY NATURE ADVENTURE</div>
   <div>
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
@@ -352,182 +433,221 @@ footer p {
 
 <header class="hero" id="home">
   <div class="hero-content">
-    <div class="tag">DISCOVER • EXPLORE • EXPERIENCE</div>
-    <h1>Into the Wild.<br>Mount Makiling.</h1>
+    <div class="tag">🌞 HIKING • EXPLORE • DISCOVER</div>
+
+    <h1>My Nature<br>Adventure! 🌳</h1>
+
     <p>
-      Escape into nature. Discover the breathtaking landscapes,
-      lush forests, and unforgettable hiking adventures of
-      Mount Makiling, Laguna, Philippines.
+      Welcome to the magical world of Mount Makiling!
+      Discover colorful forests, beautiful mountain views,
+      amazing wildlife, and unforgettable hiking adventures.
     </p>
-    <a href="#gallery" class="btn">EXPLORE THE BEAUTY</a>
+
+    <a href="#gallery" class="btn">
+      🥾 START YOUR ADVENTURE!
+    </a>
   </div>
+
+  <div class="mascots">🧑🏻‍🌾 🧒🏻🎒</div>
 </header>
 
 <section id="about">
+
   <div class="about-grid">
     <div>
-      <div class="section-label">THE MAGIC OF NATURE</div>
-      <h2>Where Nature Comes Alive</h2>
+      <div class="section-label">🌻 THE MAGIC OF NATURE</div>
+
+      <h2>Where Nature Comes Alive!</h2>
+
       <p class="intro">
-        Mount Makiling is a remarkable mountain in Laguna,
-        Philippines. Known for its rich biodiversity, tropical
-        rainforest, beautiful trails, and legendary connection
-        to Mariang Makiling, it offers a wonderful escape into nature.
+        Mount Makiling is a beautiful mountain in Laguna,
+        Philippines. It is famous for its rich biodiversity,
+        tropical rainforest, beautiful trails, and legendary
+        connection to Mariang Makiling.
       </p>
+
       <br>
+
       <p class="intro">
         Every trail tells a story. Every tree holds a memory.
-        Every adventure brings us closer to the beauty of our planet.
+        Every adventure brings us closer to the beauty of nature.
       </p>
     </div>
+
     <img class="about-photo"
       src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/forest/makiling-forest.jpg"
       onerror="this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000'"
-      alt="Tropical rainforest">
+      alt="Mount Makiling forest">
   </div>
 
   <div class="features">
     <div class="feature">
-      <h3>01. Explore</h3>
+      <h3>🥾 Explore</h3>
       <p>Discover beautiful forest trails and mountain scenery.</p>
     </div>
+
     <div class="feature">
-      <h3>02. Experience</h3>
-      <p>Enjoy the peaceful atmosphere of the natural world.</p>
+      <h3>🦋 Experience</h3>
+      <p>Enjoy the peaceful atmosphere and amazing wildlife.</p>
     </div>
+
     <div class="feature">
-      <h3>03. Preserve</h3>
+      <h3>🌱 Preserve</h3>
       <p>Appreciate biodiversity and protect our environment.</p>
     </div>
   </div>
+
 </section>
 
 <section class="gallery-section" id="gallery">
-  <div class="section-label">CAPTURED MOMENTS</div>
+
+  <div class="section-label">📸 CAPTURED MOMENTS</div>
+
   <h2>The Beauty of Makiling</h2>
+
   <p class="intro">
-    A visual journey through mountains, forests, and nature.
+    A colorful journey through mountains, forests, and nature.
+    Click any photo to see it bigger!
   </p>
 
   <div class="gallery">
-    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/mountains/makiling-mountain.jpg"
+
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/mountains/makiling-mountain.jpg"
       onerror="this.src='https://images.unsplash.com/photo-1511497584788-876760111969?w=900'"
       alt="Mountain scenery">
-<img
-  src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/near-the-summit%202.jpg"
-  alt="My hiking adventure near the summit"
-  loading="lazy">
-    
-    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/trails/makiling-trail.jpg"
+
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/near-the-summit%202.jpg"
+      alt="Hiking near the summit">
+
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/trails/makiling-trail.jpg"
       onerror="this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?w=900'"
       alt="Hiking trail">
 
-    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/forest/makiling-forest.jpg"
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/forest/makiling-forest.jpg"
       onerror="this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?w=900'"
       alt="Forest">
 
-    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/wildlife/makiling-wildlife.jpg"
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/wildlife/makiling-wildlife.jpg"
       onerror="this.src='https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900'"
       alt="Wildlife">
 
-    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/gallery/adventure-01.jpg"
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/gallery/adventure-01.jpg"
       onerror="this.src='https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900'"
       alt="Nature landscape">
 
-    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/hero/makiling-cover.jpg"
-      onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900'"
-      alt="Mountain adventure">
+    <img
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/758350555_10244213043280403_3399052392267181715_n.jpg"
+      alt="My nature adventure"
+      loading="lazy">
+
   </div>
 </section>
 
 <section id="trails">
-  <div class="section-label">YOUR NEXT ADVENTURE</div>
-  <h2>Explore the Wild</h2>
+
+  <div class="section-label">⛰️ YOUR NEXT ADVENTURE</div>
+
+  <h2>Explore the Wild!</h2>
+
   <p class="intro">
     Discover the natural attractions and experiences around
-    Mount Makiling. Check current access and trail conditions
-    before visiting.
+    Mount Makiling. Always check official trail access and
+    conditions before visiting.
   </p>
 
   <div class="trails">
+
     <div class="trail-card">
-      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900" alt="Forest hiking">
+      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900"
+        alt="Forest hiking">
       <div>
-        <h3>Forest Trails</h3>
-        <p>Walk beneath beautiful tropical trees and experience the forest.</p>
+        <h3>🌲 Forest Trails</h3>
+        <p>Walk beneath beautiful tropical trees and explore nature.</p>
       </div>
     </div>
 
     <div class="trail-card">
-      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900" alt="Wildlife">
+      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900"
+        alt="Wildlife">
       <div>
-        <h3>Nature & Wildlife</h3>
-        <p>Discover the fascinating plants and wildlife of the mountain.</p>
+        <h3>🦜 Nature & Wildlife</h3>
+        <p>Discover fascinating plants, birds, and wildlife.</p>
       </div>
     </div>
 
     <div class="trail-card">
-      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900" alt="Mountain view">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+        alt="Mountain view">
       <div>
-        <h3>Mountain Views</h3>
+        <h3>🏔️ Mountain Views</h3>
         <p>Enjoy the incredible beauty of mountain landscapes.</p>
       </div>
     </div>
+
   </div>
 </section>
 
 <div class="quote">
-  <div class="section-label">A CALL TO ADVENTURE</div>
-  <h2>"The mountains are calling, and nature is waiting."</h2>
-  <p>Discover. Respect. Protect. Explore Mount Makiling.</p>
+  <div class="section-label">🌈 A CALL TO ADVENTURE</div>
+
+  <h2>
+    "The mountains are calling, and nature is waiting!"
+  </h2>
+
+  <p>Discover. Respect. Protect. Explore Mount Makiling. 🌿</p>
 </div>
 
 <footer>
-  <h3>MY NATURE ADVENTURE</h3>
+  <h3>🌳 MY NATURE ADVENTURE</h3>
   <p>Discover the beauty of Mount Makiling, Philippines.</p>
+  <p>Let's protect nature for future generations! 💚</p>
   <p>© 2026 My Nature Adventure. All rights reserved.</p>
 </footer>
-<!-- Interactive Photo Viewer -->
+
+<!-- PHOTO VIEWER -->
 <div class="lightbox" id="lightbox">
   <span class="lightbox-close" id="lightboxClose">&times;</span>
-  <img id="lightboxImage" src="" alt="Hiking photo enlarged">
+  <img id="lightboxImage" src="" alt="Enlarged hiking photo">
 </div>
-  
-<script>
-// Lazy loading for gallery photos
-document.querySelectorAll('.gallery img').forEach(img => {
-  img.loading = 'lazy';
-  img.addEventListener('click', () => {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.getElementById('lightboxImage');
 
+<script>
+const galleryImages = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const closeButton = document.getElementById('lightboxClose');
+
+galleryImages.forEach(img => {
+  img.loading = 'lazy';
+
+  img.addEventListener('click', () => {
     lightboxImage.src = img.src;
     lightboxImage.alt = img.alt;
     lightbox.classList.add('active');
   });
 });
 
-// Close photo viewer
-const lightbox = document.getElementById('lightbox');
-const closeButton = document.getElementById('lightboxClose');
-
-closeButton.addEventListener('click', () => {
+function closeLightbox() {
   lightbox.classList.remove('active');
-});
+}
 
-// Close when clicking the dark background
-lightbox.addEventListener('click', (event) => {
+closeButton.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', event => {
   if (event.target === lightbox) {
-    lightbox.classList.remove('active');
+    closeLightbox();
   }
 });
 
-// Close using Escape key
-document.addEventListener('keydown', (event) => {
+document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
-    lightbox.classList.remove('active');
+    closeLightbox();
   }
-});
 });
 </script>
 
