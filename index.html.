@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Nature Adventure | Mount Makiling</title>
+<meta name="description" content="Discover the beauty, trails, forests and natural wonders of Mount Makiling, Philippines.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --green: #183b2b;
+  --light-green: #dce9dc;
+  --gold: #d4a95c;
+  --cream: #f7f6ef;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: #24372b;
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 680px;
+  height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(8,30,19,.72), rgba(8,30,19,.12)),
+    url("https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/hero/makiling-cover.jpg"),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 10%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 550px;
+  color: #e5eee7;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #1c3024;
+  text-decoration: none;
+  padding: 17px 28px;
+  margin-top: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 3px;
+}
+
+section {
+  padding: 100px 8%;
+}
+
+.section-label {
+  color: #a17a36;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 18px 0;
+  color: var(--green);
+}
+
+.intro {
+  max-width: 700px;
+  line-height: 1.9;
+  color: #69766c;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-photo {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.feature {
+  background: white;
+  padding: 25px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.feature h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.feature p {
+  color: #748075;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gallery-section {
+  background: #e9eee7;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: transform .4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.025);
+}
+
+.trails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.trail-card {
+  background: white;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.trail-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.trail-card div {
+  padding: 24px;
+}
+
+.trail-card h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.trail-card p {
+  font-size: 14px;
+  color: #738076;
+  line-height: 1.7;
+}
+
+.quote {
+  background: var(--green);
+  text-align: center;
+  color: white;
+  padding: 100px 10%;
+}
+
+.quote h2 {
+  color: white;
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+.quote p {
+  color: #d1dfd3;
+}
+
+footer {
+  background: #10291e;
+  color: white;
+  padding: 40px 8%;
+  text-align: center;
+  line-height: 2;
+}
+
+footer p {
+  color: #bdcbbf;
+  font-size: 13px;
+}
+
+@media(max-width: 800px) {
+  nav {
+    padding: 20px 5%;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 10px;
+  }
+
+  .about-grid,
+  .features,
+  .gallery,
+  .trails {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 70px 6%;
+  }
+
+  .hero {
+    min-height: 650px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">MY NATURE ADVENTURE</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#trails">EXPLORE</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">DISCOVER • EXPLORE • EXPERIENCE</div>
+    <h1>Into the Wild.<br>Mount Makiling.</h1>
+    <p>
+      Escape into nature. Discover the breathtaking landscapes,
+      lush forests, and unforgettable hiking adventures of
+      Mount Makiling, Laguna, Philippines.
+    </p>
+    <a href="#gallery" class="btn">EXPLORE THE BEAUTY</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">THE MAGIC OF NATURE</div>
+      <h2>Where Nature Comes Alive</h2>
+      <p class="intro">
+        Mount Makiling is a remarkable mountain in Laguna,
+        Philippines. Known for its rich biodiversity, tropical
+        rainforest, beautiful trails, and legendary connection
+        to Mariang Makiling, it offers a wonderful escape into nature.
+      </p>
+      <br>
+      <p class="intro">
+        Every trail tells a story. Every tree holds a memory.
+        Every adventure brings us closer to the beauty of our planet.
+      </p>
+    </div>
+    <img class="about-photo"
+      src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/forest/makiling-forest.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000'"
+      alt="Tropical rainforest">
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h3>01. Explore</h3>
+      <p>Discover beautiful forest trails and mountain scenery.</p>
+    </div>
+    <div class="feature">
+      <h3>02. Experience</h3>
+      <p>Enjoy the peaceful atmosphere of the natural world.</p>
+    </div>
+    <div class="feature">
+      <h3>03. Preserve</h3>
+      <p>Appreciate biodiversity and protect our environment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+  <div class="section-label">CAPTURED MOMENTS</div>
+  <h2>The Beauty of Makiling</h2>
+  <p class="intro">
+    A visual journey through mountains, forests, and nature.
+  </p>
+
+  <div class="gallery">
+    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/mountains/makiling-mountain.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1511497584788-876760111969?w=900'"
+      alt="Mountain scenery">
+
+    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/trails/makiling-trail.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?w=900'"
+      alt="Hiking trail">
+
+    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/forest/makiling-forest.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1448375240586-882707db888b?w=900'"
+      alt="Forest">
+
+    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/wildlife/makiling-wildlife.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900'"
+      alt="Wildlife">
+
+    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/gallery/adventure-01.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900'"
+      alt="Nature landscape">
+
+    <img src="https://nvryxlmhcrhkwocndnma.supabase.co/storage/v1/object/public/hiking-photos/hero/makiling-cover.jpg"
+      onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900'"
+      alt="Mountain adventure">
+  </div>
+</section>
+
+<section id="trails">
+  <div class="section-label">YOUR NEXT ADVENTURE</div>
+  <h2>Explore the Wild</h2>
+  <p class="intro">
+    Discover the natural attractions and experiences around
+    Mount Makiling. Check current access and trail conditions
+    before visiting.
+  </p>
+
+  <div class="trails">
+    <div class="trail-card">
+      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900" alt="Forest hiking">
+      <div>
+        <h3>Forest Trails</h3>
+        <p>Walk beneath beautiful tropical trees and experience the forest.</p>
+      </div>
+    </div>
+
+    <div class="trail-card">
+      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900" alt="Wildlife">
+      <div>
+        <h3>Nature & Wildlife</h3>
+        <p>Discover the fascinating plants and wildlife of the mountain.</p>
+      </div>
+    </div>
+
+    <div class="trail-card">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900" alt="Mountain view">
+      <div>
+        <h3>Mountain Views</h3>
+        <p>Enjoy the incredible beauty of mountain landscapes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="section-label">A CALL TO ADVENTURE</div>
+  <h2>"The mountains are calling, and nature is waiting."</h2>
+  <p>Discover. Respect. Protect. Explore Mount Makiling.</p>
+</div>
+
+<footer>
+  <h3>MY NATURE ADVENTURE</h3>
+  <p>Discover the beauty of Mount Makiling, Philippines.</p>
+  <p>© 2026 My Nature Adventure. All rights reserved.</p>
+</footer>
+
+<script>
+document.querySelectorAll('img').forEach(img => {
+  img.loading = 'lazy';
+});
+</script>
+
+</body>
+</html>
