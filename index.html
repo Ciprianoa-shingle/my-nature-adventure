@@ -480,10 +480,47 @@ footer p {
   <p>Discover the beauty of Mount Makiling, Philippines.</p>
   <p>© 2026 My Nature Adventure. All rights reserved.</p>
 </footer>
-
+<!-- Interactive Photo Viewer -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImage" src="" alt="Hiking photo enlarged">
+</div>
+  
 <script>
-document.querySelectorAll('img').forEach(img => {
+// Lazy loading for gallery photos
+document.querySelectorAll('.gallery img').forEach(img => {
   img.loading = 'lazy';
+  img.addEventListener('click', () => {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightbox.classList.add('active');
+  });
+});
+
+// Close photo viewer
+const lightbox = document.getElementById('lightbox');
+const closeButton = document.getElementById('lightboxClose');
+
+closeButton.addEventListener('click', () => {
+  lightbox.classList.remove('active');
+});
+
+// Close when clicking the dark background
+lightbox.addEventListener('click', (event) => {
+  if (event.target === lightbox) {
+    lightbox.classList.remove('active');
+  }
+});
+
+// Close using Escape key
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    lightbox.classList.remove('active');
+  }
+});
 });
 </script>
 
