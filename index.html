@@ -1,34 +1,392 @@
-Build a single-page website about nature with a playful, cartoon-character
-visual style.
 
-DESIGN & ANIMATION
-- Bright, friendly palette (leaf greens, sky blues, warm yellows).
-- A cartoon mascot (e.g. a smiling leaf or a little forest creature) that
-  animates: idle bobbing, blinking eyes, waving on page load, and reacting
-  (happy bounce) when the user uploads a photo or posts a comment.
-- CSS/SVG-based animation only (no heavy video), smooth 60fps, respects
-  prefers-reduced-motion.
-- Rounded shapes, thick outlines, hand-drawn feel. Fully responsive.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the beautiful nature, forests, wildlife and hiking adventures of Mount Makiling, Philippines.">
+  <title>My Nature Adventure | Mount Makiling</title>
 
-SECTIONS
-1. Hero: mascot + headline about nature, animated floating leaves/clouds.
-2. Photo Gallery: a file input that lets the visitor upload a photo from
-   their device, previews it instantly, and adds it to a gallery grid.
-   Store uploads client-side (IndexedDB/localStorage) so they persist on
-   reload. Validate file type and size.
-3. Comments: a text box + name field to post a comment; comments render in
-   a list with timestamps and persist locally. Mascot reacts on submit.
-4. Contact & Address: editable fields (name, email, phone, street, city,
-   state, postal code, country) that the visitor can type into and save;
-   values persist and can be reset. Show a "Saved" confirmation.
+  <link rel="stylesheet" href="style.css">
 
-TECH
-- Plain HTML, CSS and vanilla JavaScript in a single index.html, no build
-  step, no external dependencies.
-- Accessible: semantic HTML, labels on all inputs, keyboard navigable,
-  alt text on images, sufficient colour contrast.
-- Clean, commented code.
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
 
-DELIVERABLE
-- One self-contained index.html file I can open directly in a browser.
+<body>
 
+<!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    🌿 My Nature Adventure
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#stories">Stories</a>
+    <a href="#community">Community</a>
+    <a href="#inbox">Inbox</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<main>
+
+<section id="home" class="hero">
+
+  <div class="hero-content">
+    <span class="welcome">WELCOME TO MOUNT MAKILING!</span>
+
+    <h1>
+      Explore Nature.<br>
+      Discover Adventure!
+    </h1>
+
+    <p>
+      Experience the beauty of Mount Makiling.
+      Discover magical forests, amazing wildlife,
+      beautiful landscapes and unforgettable adventures.
+    </p>
+
+    <a href="#discover" class="main-button">
+      Start Exploring 🌳
+    </a>
+  </div>
+
+  <!-- CARTOON MOUNTAIN -->
+  <div class="mountain-character">
+
+    <svg viewBox="0 0 400 300"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Smiling cartoon Mount Makiling">
+
+      <circle cx="310" cy="55" r="35" fill="#FFD447"/>
+
+      <path d="M20 250 L150 65 L275 250 Z"
+            fill="#4BA66B"/>
+
+      <path d="M115 115 L150 65 L185 115 L165 105 L150 120 L135 105 Z"
+            fill="#FFFFFF"/>
+
+      <path d="M160 250 L270 95 L390 250 Z"
+            fill="#287A50"/>
+
+      <path d="M245 130 L270 95 L295 130 L280 120 L270 135 L260 120 Z"
+            fill="#FFFFFF"/>
+
+      <ellipse cx="185" cy="185" rx="5" ry="8" fill="#243C2D"/>
+      <ellipse cx="225" cy="185" rx="5" ry="8" fill="#243C2D"/>
+
+      <path d="M190 205 Q205 222 220 205"
+            stroke="#243C2D"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"/>
+
+      <circle cx="170" cy="200" r="9" fill="#F49A91" opacity=".7"/>
+      <circle cx="240" cy="200" r="9" fill="#F49A91" opacity=".7"/>
+
+      <path d="M60 245 Q65 210 85 225 Q105 200 120 245"
+            fill="#23834A"/>
+
+      <path d="M300 245 Q315 205 335 225 Q350 205 365 245"
+            fill="#23834A"/>
+
+    </svg>
+
+    <h2>Hello, Nature Lovers! 👋</h2>
+    <p>Let's explore Mount Makiling together!</p>
+
+  </div>
+
+</section>
+
+<!-- DISCOVER -->
+<section id="discover" class="section">
+
+  <h2>🌈 Discover Mount Makiling</h2>
+
+  <p class="section-description">
+    A wonderful destination filled with natural beauty,
+    adventure and unforgettable discoveries.
+  </p>
+
+  <div class="feature-grid">
+
+    <article class="feature-card">
+      <div class="feature-icon">🏔️</div>
+      <h3>Beautiful Mountains</h3>
+      <p>Discover the magnificent mountain scenery of Mount Makiling.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🌳</div>
+      <h3>Magical Forests</h3>
+      <p>Explore green forests and appreciate the wonders of nature.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🦋</div>
+      <h3>Wildlife</h3>
+      <p>Learn about the amazing plants and animals found in the area.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🥾</div>
+      <h3>Hiking Adventures</h3>
+      <p>Share your hiking experiences and outdoor adventures.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">💧</div>
+      <h3>Natural Wonders</h3>
+      <p>Appreciate the beautiful streams and natural surroundings.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🌱</div>
+      <h3>Protect Nature</h3>
+      <p>Help promote environmental awareness and conservation.</p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- PHOTO UPLOAD -->
+<section id="upload" class="section upload-section">
+
+  <h2>📸 Share Your Nature Photos</h2>
+
+  <p>
+    Have beautiful pictures of Mount Makiling?
+    Share your memories with our nature-loving community!
+  </p>
+
+  <form id="uploadForm">
+
+    <label for="photoTitle">Photo Title</label>
+    <input
+      type="text"
+      id="photoTitle"
+      placeholder="Enter your photo title"
+      required
+    >
+
+    <label for="photoDescription">Description</label>
+    <textarea
+      id="photoDescription"
+      placeholder="Tell us about your adventure..."
+    ></textarea>
+
+    <label for="photoFile">Choose Your Photo</label>
+    <input
+      type="file"
+      id="photoFile"
+      accept="image/jpeg,image/png,image/webp"
+      required
+    >
+
+    <div id="imagePreview" class="image-preview"></div>
+
+    <button type="submit" id="uploadButton">
+      Upload Photo 📷
+    </button>
+
+    <p id="uploadStatus" aria-live="polite"></p>
+
+  </form>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+
+  <h2>🖼️ Our Nature Gallery</h2>
+
+  <p>
+    Beautiful moments and photographs shared by our visitors.
+  </p>
+
+  <div id="photoGallery" class="gallery-grid">
+
+    <div class="empty-gallery">
+      <span>🌄</span>
+      <p>Your nature photographs will appear here!</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HIKING STORIES -->
+<section id="stories" class="section stories-section">
+
+  <h2>🥾 Hiking Stories & Adventures</h2>
+
+  <p>
+    Share your experiences, memories and unforgettable
+    moments exploring Mount Makiling.
+  </p>
+
+  <form id="storyForm">
+
+    <input
+      type="text"
+      id="storyName"
+      placeholder="Your name"
+      required
+    >
+
+    <input
+      type="text"
+      id="storyTitle"
+      placeholder="Story title"
+      required
+    >
+
+    <textarea
+      id="storyContent"
+      placeholder="Tell us your hiking story..."
+      required
+    ></textarea>
+
+    <button type="submit">
+      Share My Story ✨
+    </button>
+
+  </form>
+
+  <div id="storiesFeed" class="stories-feed">
+
+    <p>Be the first to share your Mount Makiling adventure!</p>
+
+  </div>
+
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="section community-section">
+
+  <h2>💚 Nature Community</h2>
+
+  <p>
+    Connect with fellow hikers, share your thoughts
+    and celebrate the beauty of nature.
+  </p>
+
+  <form id="commentForm">
+
+    <input
+      type="text"
+      id="commentName"
+      placeholder="Your name"
+      required
+    >
+
+    <textarea
+      id="commentText"
+      placeholder="Write your comment or experience..."
+      required
+    ></textarea>
+
+    <button type="submit">
+      Post Comment 💬
+    </button>
+
+  </form>
+
+  <div id="commentsList" class="comments-list">
+    <p>Welcome to our nature community!</p>
+  </div>
+
+</section>
+
+<!-- INBOX -->
+<section id="inbox" class="section inbox-section">
+
+  <h2>📩 Community Inbox</h2>
+
+  <p>
+    Send a message and connect with other nature lovers.
+  </p>
+
+  <form id="messageForm">
+
+    <label for="senderName">Your Name</label>
+    <input
+      type="text"
+      id="senderName"
+      placeholder="Enter your name"
+      required
+    >
+
+    <label for="senderEmail">Your Email</label>
+    <input
+      type="email"
+      id="senderEmail"
+      placeholder="Enter your email"
+      required
+    >
+
+    <label for="messageSubject">Subject</label>
+    <input
+      type="text"
+      id="messageSubject"
+      placeholder="Message subject"
+      required
+    >
+
+    <label for="messageContent">Your Message</label>
+    <textarea
+      id="messageContent"
+      placeholder="Write your message here..."
+      required
+    ></textarea>
+
+    <button type="submit">
+      Send Message 📩
+    </button>
+
+    <p id="messageStatus" aria-live="polite"></p>
+
+  </form>
+
+</section>
+
+<!-- FOOTER -->
+</main>
+
+<footer class="main-footer">
+
+  <h2>🌿 My Nature Adventure</h2>
+
+  <p>
+    Explore Nature. Discover Adventure.
+    Protect Our Environment.
+  </p>
+
+  <p>
+    Celebrating the natural beauty of Mount Makiling,
+    Laguna, Philippines.
+  </p>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#stories">Stories</a>
+    <a href="#inbox">Contact</a>
+  </div>
+
+  <p class="copyright">
+    © 2026 My Nature Adventure | Mount Makiling.
+    All Rights Reserved.
+  </p>
+
+</footer>
+
+</body>
+</html>
