@@ -1,1 +1,34 @@
-git clone https://x:art_v2_x_593133be628b3448cfc2765e9131e231a9f082c5@31b91e7f9954ad8aa334d46f012bd8ed.artifacts.cloudflare.net/git/lee-production/lee-leafy-nature-cartoon-site-77117e9779fa41a6.git leafy-nature-cartoon-site
+Build a single-page website about nature with a playful, cartoon-character
+visual style.
+
+DESIGN & ANIMATION
+- Bright, friendly palette (leaf greens, sky blues, warm yellows).
+- A cartoon mascot (e.g. a smiling leaf or a little forest creature) that
+  animates: idle bobbing, blinking eyes, waving on page load, and reacting
+  (happy bounce) when the user uploads a photo or posts a comment.
+- CSS/SVG-based animation only (no heavy video), smooth 60fps, respects
+  prefers-reduced-motion.
+- Rounded shapes, thick outlines, hand-drawn feel. Fully responsive.
+
+SECTIONS
+1. Hero: mascot + headline about nature, animated floating leaves/clouds.
+2. Photo Gallery: a file input that lets the visitor upload a photo from
+   their device, previews it instantly, and adds it to a gallery grid.
+   Store uploads client-side (IndexedDB/localStorage) so they persist on
+   reload. Validate file type and size.
+3. Comments: a text box + name field to post a comment; comments render in
+   a list with timestamps and persist locally. Mascot reacts on submit.
+4. Contact & Address: editable fields (name, email, phone, street, city,
+   state, postal code, country) that the visitor can type into and save;
+   values persist and can be reset. Show a "Saved" confirmation.
+
+TECH
+- Plain HTML, CSS and vanilla JavaScript in a single index.html, no build
+  step, no external dependencies.
+- Accessible: semantic HTML, labels on all inputs, keyboard navigable,
+  alt text on images, sufficient colour contrast.
+- Clean, commented code.
+
+DELIVERABLE
+- One self-contained index.html file I can open directly in a browser.
+
