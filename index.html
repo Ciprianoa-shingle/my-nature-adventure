@@ -34,6 +34,43 @@
 <!-- HERO SECTION -->
 <main>
 
+<!-- MEMBER LOGIN -->
+<section id="memberAccount" class="section">
+  <h2>🥾 Join Our Hiking Community</h2>
+  <p>Create an account or log in to share your adventures.</p>
+
+  <form id="signupForm">
+    <h3>Create Account</h3>
+    <input type="text" id="signupName"
+      placeholder="Your display name" required>
+    <input type="email" id="signupEmail"
+      placeholder="Your email" required>
+    <input type="password" id="signupPassword"
+      placeholder="Password (at least 8 characters)"
+      minlength="8" required>
+    <button type="submit">Register 🌿</button>
+  </form>
+
+  <hr>
+
+  <form id="loginForm">
+    <h3>Member Login</h3>
+    <input type="email" id="loginEmail"
+      placeholder="Your email" required>
+    <input type="password" id="loginPassword"
+      placeholder="Your password" required>
+    <button type="submit">Log In</button>
+  </form>
+
+  <p id="authStatus" aria-live="polite"></p>
+
+  <button type="button" id="logoutButton" hidden>
+    Log Out
+  </button>
+
+  <p id="memberStatus">You are browsing as a visitor.</p>
+</section>
+
 <section id="home" class="hero">
 
   <div class="hero-content">
