@@ -5,7 +5,7 @@
    ===================================================== */
 
 // 1. SUPABASE CONFIGURATION
-const SUPABASE_URL = "https://nvryxlmhcrhkwocndnma.supabase.co";
+const SUPABASE_URL = "sb_publishable_dPV8nRcPsVSKIOSRtTz3HQ_4g91rucR";
 
 // Replace this with your Supabase publishable key.
 // Never use your secret key or service_role key here.
